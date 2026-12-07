@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
+
 const PARAGRAPHS = [
-    "I'm Ajay Saini, a Backend Developer who enjoys turning complex requirements into reliable, well-structured systems. I work mainly with Python and Flask, backed by PostgreSQL and MySQL, and I use React.js and JavaScript when a project needs a solid frontend connection.",
-    "My day-to-day work covers designing RESTful APIs, modeling relational databases, writing server-side business logic, and connecting everything to the interface users see. I focus on code that is easy to read, easy to test and easy to extend.",
-    "When I build an API, I start with the data: a clear schema, sensible relationships and efficient queries. From there I define predictable endpoints, validate every input, handle errors gracefully and keep security in mind from the first line, so the system stays fast and dependable as it grows.",
+  "I'm Ajay Kumar Saini, a Backend Developer working primarily with Python, Flask, PostgreSQL, and MySQL. I focus on building backend functionality, REST APIs, and database-driven web applications.",
+
+  "Currently, I work at Doxmate, where I contribute to developing a clinic management platform. My work involves implementing backend features, writing SQL queries, managing application data, and building services that support different modules of the system.",
+
+  "I enjoy understanding complex requirements, breaking them into smaller technical tasks, and developing practical solutions. My approach starts with understanding the database structure and application flow before implementing business logic, API endpoints, validation, and error handling."
 ];
 
-const HIGHLIGHTS = ["Clean APIs", "Solid data models", "Maintainable code"];
+const HIGHLIGHTS = [
+  "Backend Development",
+  "Database Design",
+  "Problem Solving"
+];
+
 
 const iconProps = {
     width: 24,
