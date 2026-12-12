@@ -472,23 +472,23 @@ function Skills() {
       `}</style>
 
             <section
-                id="expertise"
+                id="hire-me"
                 ref={sectionRef}
                 className={`skills ${isVisible ? "skills--visible" : ""}`}
                 aria-labelledby="expertise-heading"
             >
                 <div className="skills__container">
                     <div className="skills__header">
-                        <p className="skills__eyebrow">Expertise</p>
+                        <p className="skills__eyebrow">Developer Profile · Hire Me</p>
 
                         <h2 id="expertise-heading" className="skills__title">
-                            My <span>Technical</span> Expertise
+                            Ajay Kumar Saini · <span>Backend Developer</span>
                         </h2>
 
                         <p className="skills__subtitle">
-                            The languages, databases, frameworks and tools I use to design,
-                            build and ship backend-driven applications.
+                            I build practical websites, backend systems and custom applications, with a focus on solving real-world problems through technology.
                         </p>
+                        <p className="skills__subtitle"><a href="mailto:ajaysaini2301@gmail.com">ajaysaini2301@gmail.com</a> · <a href="https://github.com/ajaysaini201-cloud" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/ajay-kumar-saini-a85728300/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
                     </div>
 
                     <ul className="skills__grid" role="list">

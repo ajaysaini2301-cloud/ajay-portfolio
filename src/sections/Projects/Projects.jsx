@@ -10,8 +10,8 @@ import { useEffect, useRef, useState } from "react";
 const PROJECTS = [
   {
     title: "Clinic Management System",
-    description:
-      "A management system for handling clinic records and day-to-day operations, built around a structured database and a clean backend.",
+    problem: "Clinic records and daily information need a clear place to be organized.",
+    description: "A database-backed management system for clinic records and day-to-day operations.",
     tech: ["Python", "Flask", "PostgreSQL"],
     liveUrl: "",
     githubUrl: "",
@@ -19,8 +19,8 @@ const PROJECTS = [
   },
   {
     title: "Todo App",
-    description:
-      "A simple, responsive task manager for adding, completing and organizing everyday tasks.",
+    problem: "Everyday tasks can be difficult to track without a simple task list.",
+    description: "A responsive task manager for adding, completing and organizing everyday tasks.",
     tech: ["React.js", "JavaScript", "CSS"],
     liveUrl: "https://todo-app-blond-nine-63.vercel.app",
     githubUrl: "https://github.com/ajaysaini2301-cloud/todo-app",
@@ -28,8 +28,8 @@ const PROJECTS = [
   },
   {
     title: "Typing Test",
-    description:
-      "An interactive typing test that helps users practice and check their typing skills in the browser.",
+    problem: "Typing practice needs a quick way to measure progress in the browser.",
+    description: "An interactive browser typing test for practicing and checking typing skills.",
     tech: ["JavaScript", "HTML", "CSS"],
     liveUrl: "https://typing-test-7iiy.vercel.app/",
     githubUrl: "https://github.com/ajaysaini2301-cloud/typing-test",
@@ -37,8 +37,8 @@ const PROJECTS = [
   },
   {
     title: "Calculator",
-    description:
-      "A clean, responsive calculator for everyday arithmetic, built with a focus on simple and clear UI.",
+    problem: "Users need a straightforward way to make everyday arithmetic calculations.",
+    description: "A responsive calculator interface for everyday arithmetic.",
     tech: ["JavaScript", "HTML", "CSS"],
     liveUrl: "",
     githubUrl: "",
@@ -549,7 +549,7 @@ function Projects() {
             <p className="projects__eyebrow">Projects</p>
 
             <h2 id="projects-heading" className="projects__title">
-              My <span>Recent</span> Projects
+              Selected <span>Projects</span>
             </h2>
 
             <p className="projects__subtitle">
@@ -565,7 +565,7 @@ function Projects() {
                   <img
                     className="projects__image"
                     src={project.image || PLACEHOLDER_IMAGE}
-                    alt={`${project.title} screenshot`}
+                    alt={project.image ? `${project.title} screenshot` : `${project.title} project preview illustration`}
                     width="640"
                     height="400"
                     loading="lazy"
@@ -574,6 +574,7 @@ function Projects() {
 
                 <div className="projects__body">
                   <h3 className="projects__card-title">{project.title}</h3>
+                  <p className="projects__text"><strong>Problem:</strong> {project.problem}</p>
                   <p className="projects__text">{project.description}</p>
 
                   <ul
