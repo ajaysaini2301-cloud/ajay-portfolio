@@ -17,12 +17,11 @@ const PLACEHOLDER_SVG = `
 const PROFILE_IMAGE = profileImg;
 
 const TECHNOLOGIES = [
-  "Python",
-  "Flask",
-  "PostgreSQL",
-  "MySQL",
-  "React.js",
-  "JavaScript",
+  "Web Development",
+  "Custom Software",
+  "Backend & APIs",
+  "AI Solutions",
+  "Business Automation",
 ];
 
 function Home() {
@@ -479,19 +478,18 @@ function Home() {
         <div className="hero__container">
           {/* Left column */}
           <div className="hero__content">
-            <p className="hero__eyebrow">Hello, I&apos;m</p>
+            <p className="hero__eyebrow">Hello, I&apos;m Ajay Saini</p>
 
             <h1 id="hero-heading" className="hero__name">
-              Ajay Kumar Saini
+              Turning Your Ideas Into Digital Solutions
             </h1>
 
-            <p className="hero__role">Backend Developer</p>
+            <p className="hero__role">Digital Solutions Developer</p>
 
             <p className="hero__intro">
-              I design and build reliable, scalable backend systems and clean
-              APIs. I turn complex requirements into fast, secure and
-              maintainable web applications, from database design to a
-              polished user interface.
+              I help businesses and individuals build modern websites, custom
+              software, backend systems, AI chatbots and business automation
+              solutions.
             </p>
 
             <ul className="hero__tech" aria-label="Technologies I work with">
@@ -503,11 +501,11 @@ function Home() {
             </ul>
 
             <div className="hero__actions">
-              <a href="#projects" className="hero__btn hero__btn--primary">
-                View My Work
+              <a href="#contact" className="hero__btn hero__btn--primary">
+                Start a Project
               </a>
-              <a href="#contact" className="hero__btn hero__btn--outline">
-                Hire Me
+              <a href="#services" className="hero__btn hero__btn--outline">
+                Explore Services
               </a>
             </div>
           </div>
@@ -521,7 +519,7 @@ function Home() {
                 <img
                   className="hero__image"
                   src={PROFILE_IMAGE}
-                  alt="Portrait of Ajay Saini, Backend Developer"
+                  alt="Portrait of Ajay Saini, Digital Solutions Developer"
                   width="400"
                   height="480"
                 />

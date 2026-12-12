@@ -2,17 +2,17 @@ import { useEffect, useRef, useState } from "react";
 
 
 const PARAGRAPHS = [
-  "I'm Ajay Kumar Saini, a Backend Developer working primarily with Python, Flask, PostgreSQL, and MySQL. I focus on building backend functionality, REST APIs, and database-driven web applications.",
-
-  "Currently, I work at Doxmate, where I contribute to developing a clinic management platform. My work involves implementing backend features, writing SQL queries, managing application data, and building services that support different modules of the system.",
-
-  "I enjoy understanding complex requirements, breaking them into smaller technical tasks, and developing practical solutions. My approach starts with understanding the database structure and application flow before implementing business logic, API endpoints, validation, and error handling."
+  "I'm Ajay Saini, a Developer passionate about building practical digital solutions that solve real-world problems.",
+  "I specialize in Python, Flask, PostgreSQL, MySQL, React.js and JavaScript. I work on building websites, web applications, backend systems, APIs and database-driven solutions.",
+  "Beyond development, I am interested in AI-powered solutions, chatbots and business automation that help businesses save time, improve customer experiences and simplify daily operations."
 ];
 
 const HIGHLIGHTS = [
-  "Backend Development",
-  "Database Design",
-  "Problem Solving"
+  "Understand the Problem",
+  "Plan the Solution",
+  "Develop the System",
+  "Test and Improve",
+  "Deliver and Support"
 ];
 
 
@@ -31,7 +31,7 @@ const iconProps = {
 const INFO_CARDS = [
     {
         label: "Role",
-        value: "Backend Developer",
+        value: "Digital Solutions Developer",
         icon: (
             <svg {...iconProps}>
                 <polyline points="16 18 22 12 16 6" />
@@ -462,7 +462,7 @@ function About() {
                         <p className="about__eyebrow">About Me</p>
 
                         <h2 id="about-heading" className="about__title">
-                            Building <span>reliable backends</span> that power great products
+                            Helping Businesses <span>Grow With Technology</span>
                         </h2>
 
                         {PARAGRAPHS.map((text) => (

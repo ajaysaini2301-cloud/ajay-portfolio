@@ -1,17 +1,18 @@
 // ---- FOOTER DETAILS (placeholders) ---------------------------------------
 // Fill these in. Empty ("") shows a muted      "(placeholder)" item that is not a link.
 const FOOTER_CONTACT = {
-  email: "", // e.g. yourname@example.com
-  github: "https://github.com/ajaysaini2301-cloud",
+  email: "ajaysaini2301@gmail.com",
+  github: "https://github.com/ajaysaini201-cloud",
   linkedin: "https://www.linkedin.com/in/ajay-kumar-saini-a85728300/", // full URL, e.g. https://www.linkedin.com/in/your-profile
 };
 
 const QUICK_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Expertise", href: "#expertise" },
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
+  { label: "How I Work", href: "#how-i-work" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -376,8 +377,7 @@ function Footer() {
                 AJAY <span>SAINI</span>
               </a>
               <p className="footer__about">
-                Backend Developer passionate about building reliable APIs and
-                scalable backend systems.
+                <strong>Digital Solutions Developer</strong><br />Building websites, software and automation solutions for modern businesses.
               </p>
             </div>
 

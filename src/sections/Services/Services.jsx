@@ -14,9 +14,9 @@ const iconProps = {
 
 const SERVICES = [
   {
-    title: "Backend Development",
-    description:
-      "Building reliable server-side applications with Python and Flask, including REST APIs and clean, maintainable business logic.",
+    title: "Website Development",
+    description: "Responsive websites designed around your business and audience.",
+    items: ["Business Websites", "Portfolio Websites", "Landing Pages", "E-commerce Websites"],
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="4" width="18" height="6" rx="1.5" />
@@ -27,9 +27,9 @@ const SERVICES = [
     ),
   },
   {
-    title: "Database Design",
-    description:
-      "Designing well-structured PostgreSQL and MySQL databases, from schema design to query optimization for fast, dependable data access.",
+    title: "Custom Software Development",
+    description: "Purpose-built tools to support your everyday business operations.",
+    items: ["CRM Systems", "Billing Software", "Inventory Management", "Business Management Systems"],
     icon: (
       <svg {...iconProps}>
         <ellipse cx="12" cy="5" rx="8" ry="3" />
@@ -39,9 +39,9 @@ const SERVICES = [
     ),
   },
   {
-    title: "API Development & Integration",
-    description:
-      "Developing clear, well-structured REST APIs and integrating third-party APIs so your applications connect and work together smoothly.",
+    title: "Backend & API Development",
+    description: "Dependable backend services and integrations for your applications.",
+    items: ["Python Flask Development", "REST API Development", "Database Design", "API Integration"],
     icon: (
       <svg {...iconProps}>
         <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" />
@@ -50,9 +50,9 @@ const SERVICES = [
     ),
   },
   {
-    title: "Web Application Development",
-    description:
-      "Creating responsive web applications with React.js and JavaScript that connect cleanly to the backend and work across devices.",
+    title: "AI Solutions",
+    description: "Practical AI features that make digital experiences more helpful.",
+    items: ["Website Chatbots", "WhatsApp Chatbots", "AI Agent Development", "AI Integration"],
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -60,6 +60,22 @@ const SERVICES = [
         <line x1="8" y1="21" x2="16" y2="21" />
         <line x1="12" y1="18" x2="12" y2="21" />
       </svg>
+    ),
+  },
+  {
+    title: "Business Automation",
+    description: "Automate routine communication and workflows for your business.",
+    items: ["WhatsApp Reminders", "Appointment Automation", "Email Automation", "Customer Follow-ups"],
+    icon: (
+      <svg {...iconProps}><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M5 3 3 5m16-2 2 2"/></svg>
+    ),
+  },
+  {
+    title: "Website & Business Solutions",
+    description: "Keep your website fast, up to date and ready to support your goals.",
+    items: ["Website Maintenance", "Website SEO Improvement", "Website Performance Optimization", "Digital Presence Analysis"],
+    icon: (
+      <svg {...iconProps}><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg>
     ),
   },
 ];
@@ -286,6 +302,11 @@ function Services() {
           color: var(--services-muted);
         }
 
+        .services__offerings { display: grid; gap: 8px; margin: 18px 0 22px; padding: 0; list-style: none; color: var(--services-muted); font-size: .9rem; }
+        .services__offerings li::before { content: "✓"; margin-right: 9px; color: var(--services-accent-dark); font-weight: 800; }
+        .services__link { display: inline-flex; align-items: center; gap: 8px; color: var(--services-accent-dark); font-weight: 700; font-size: .92rem; text-decoration: none; }
+        .services__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
         /* ---------- Entrance animation ---------- */
         .services__header,
         .services__card {
@@ -406,13 +427,11 @@ function Services() {
             <p className="services__eyebrow">Services</p>
 
             <h2 id="services-heading" className="services__title">
-              What I Can <span>Do</span> For You
+              Digital Solutions <span>for Your Business</span>
             </h2>
 
             <p className="services__subtitle">
-              From server-side logic and database design to APIs and responsive
-              web applications, here is how I can help bring your project to
-              life.
+              Practical digital services shaped around the problems you need to solve.
             </p>
           </div>
 
@@ -428,6 +447,10 @@ function Services() {
 
                 <h3 className="services__card-title">{service.title}</h3>
                 <p className="services__card-text">{service.description}</p>
+                <ul className="services__offerings">
+                  {service.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <a className="services__link" href="#contact">Discuss Project <span aria-hidden="true">↗</span></a>
               </li>
             ))}
           </ul>

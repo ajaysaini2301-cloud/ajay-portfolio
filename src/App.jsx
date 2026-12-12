@@ -6,10 +6,13 @@ import Skills from "./sections/Skills/Skills";
 import Services from "./sections/Services/Services";
 import Projects from "./sections/Projects/Projects";
 import Contact from "./sections/Contact/Contact";
+import Process from "./sections/Process/Process";
+import CursorTrail from "./components/layout/CursorTrail";
 
 function App() {
   return (
     <>
+      <CursorTrail />
       <Navbar />
       <main>
         <Home />
@@ -17,6 +20,7 @@ function App() {
         <Skills />
         <Services />
         <Projects />
+        <Process />
         <Contact />
       </main>
       <Footer />
