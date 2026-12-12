@@ -3,7 +3,7 @@ import Icon from "../../components/Icons";
 const chips = [["website", "Websites"], ["webapp", "Web apps"], ["automation", "Automation"], ["agent", "AI & chatbots"]];
 
 export default function Home() {
-  return <section id="home" className="hero"><div className="hero-glow" aria-hidden="true" /><div className="container hero-grid">
+  return <section id="home" className="hero"><div className="container hero-grid">
     <div className="hero-text"><p className="eyebrow eyebrow--light">Business Solutions · AJAY SAINI</p>
       <h1>Your Business.<br /><span>Our Digital Solutions.</span></h1>
       <p className="hero-copy">Get websites, custom software, web applications, AI solutions, automation and technical support for your business or personal requirements.</p>
