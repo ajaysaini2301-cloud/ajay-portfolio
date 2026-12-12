@@ -7,21 +7,13 @@ import { useEffect, useState } from "react";
 // 3. Replace the PROFILE_IMAGE line with: const PROFILE_IMAGE = profileImg;
 import profileImg from "../../assets/profile.jpg";
 
-const PLACEHOLDER_SVG = `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
-  <rect width="400" height="480" fill="#F4F4F5"/>
-  <circle cx="200" cy="180" r="76" fill="#D4D4D8"/>
-  <path d="M60 480c0-96 62-160 140-160s140 64 140 160z" fill="#D4D4D8"/>
-</svg>`;
-
 const PROFILE_IMAGE = profileImg;
 
 const TECHNOLOGIES = [
-  "Web Development",
-  "Custom Software",
-  "Backend & APIs",
-  "AI Solutions",
-  "Business Automation",
+  "Websites & online stores",
+  "Custom business software",
+  "AI chatbots",
+  "Workflow automation",
 ];
 
 function Home() {
@@ -481,15 +473,15 @@ function Home() {
             <p className="hero__eyebrow">Hello, I&apos;m Ajay Saini</p>
 
             <h1 id="hero-heading" className="hero__name">
-              Turning Your Ideas Into Digital Solutions
+              Your Problems. Our Digital Solutions.
             </h1>
 
             <p className="hero__role">Digital Solutions Developer</p>
 
             <p className="hero__intro">
-              I help businesses and individuals build modern websites, custom
-              software, backend systems, AI chatbots and business automation
-              solutions.
+              Whether you need a business website, custom software, AI chatbot or
+              automated business workflow, I can help turn your requirements into
+              practical digital solutions.
             </p>
 
             <ul className="hero__tech" aria-label="Technologies I work with">
@@ -501,11 +493,11 @@ function Home() {
             </ul>
 
             <div className="hero__actions">
-              <a href="#contact" className="hero__btn hero__btn--primary">
-                Start a Project
+              <a href="#find-solutions" className="hero__btn hero__btn--primary">
+                Find Your Solution
               </a>
-              <a href="#services" className="hero__btn hero__btn--outline">
-                Explore Services
+              <a href="#hire-me" className="hero__btn hero__btn--outline">
+                Hire Me
               </a>
             </div>
           </div>

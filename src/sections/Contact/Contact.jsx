@@ -12,11 +12,19 @@ const CONTACT = {
 // ---- FORM BACKEND --------------------------------------------------------
 // Leave empty until you have a backend. Then paste its URL here; the form will
 // POST { name, email, subject, message } as JSON to it.
-const FORM_ENDPOINT = import.meta.env.VITE_CONTACT_API_URL || "http://127.0.0.1:5000/api/contact";
+const FORM_ENDPOINT = import.meta.env.VITE_CONTACT_API_URL || (import.meta.env.DEV ? "http://127.0.0.1:5000/api/contact" : "/api/contact");
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const INITIAL_VALUES = { name: "", email: "", service: "", budget: "", message: "" };
+const CATEGORY_SOLUTIONS = {
+  "Website & Online Presence": ["Business Website", "E-commerce Website", "Landing Page", "Portfolio Website", "Website Redesign", "Website Maintenance"],
+  "Business Management": ["Customer Management Software", "Billing Software", "Inventory Management", "CRM Systems", "Custom Management Software"],
+  "WhatsApp & Communication Automation": ["WhatsApp Automation", "Appointment Reminders", "Payment Reminders", "Customer Follow-up Automation", "Notification Systems"],
+  "AI Chatbots & AI Agents": ["Website AI Chatbot", "WhatsApp AI Chatbot", "AI Customer Support Agent", "Custom AI Agent", "AI Integration"],
+  "Business Workflow Automation": ["Workflow Automation", "Data Automation", "Email Automation", "Automated Reports", "Third-party API Integration"],
+  "Website & Business Audit": ["Website Audit", "SEO Analysis", "Website Performance Analysis", "Digital Presence Audit"],
+};
+const INITIAL_VALUES = { name: "", email: "", category: "", solution: "", otherSolution: "", phone: "", businessName: "", preferredContact: "Email", budget: "", message: "" };
 
 const stripProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, "");
 
@@ -95,7 +103,8 @@ function validate(values) {
   const errors = {};
   const name = values.name.trim();
   const email = values.email.trim();
-  const subject = values.service.trim();
+  const category = values.category.trim();
+  const solution = values.solution.trim();
   const message = values.message.trim();
 
   if (!name) errors.name = "Please enter your full name.";
@@ -105,7 +114,10 @@ function validate(values) {
   else if (!EMAIL_PATTERN.test(email))
     errors.email = "Please enter a valid email address.";
 
-  if (!subject) errors.service = "Please select a service.";
+  if (!category) errors.category = "Please select a problem category.";
+  if (!solution) errors.solution = "Please select a solution or choose Other.";
+  if (solution === "Other" && !values.otherSolution.trim()) errors.otherSolution = "Please describe the solution you have in mind.";
+  if (values.phone.trim() && !/^[+\d][\d\s().-]{5,28}\d$/.test(values.phone.trim())) errors.phone = "Please enter a valid phone number.";
 
   if (!message) errors.message = "Please write a message.";
   else if (message.length < 10)
@@ -153,6 +165,15 @@ function Contact() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null); // { type: "success" | "error" | "info", text }
   const [isSending, setIsSending] = useState(false);
+
+  useEffect(() => {
+    const handleSolutionSelection = (event) => {
+      setValues((current) => ({ ...current, category: event.detail, solution: "", otherSolution: "" }));
+      setErrors((current) => ({ ...current, category: undefined, solution: undefined, otherSolution: undefined }));
+    };
+    window.addEventListener("customer-solution-select", handleSolutionSelection);
+    return () => window.removeEventListener("customer-solution-select", handleSolutionSelection);
+  }, []);
 
   // Play the entrance animation when the section scrolls into view
   useEffect(() => {
@@ -229,13 +250,19 @@ function Contact() {
         body: JSON.stringify({
           full_name: values.name.trim(),
           email: values.email.trim(),
-          subject: values.service.trim(),
-          message: `${values.message.trim()}${values.budget ? `\n\nProject budget: ${values.budget}` : ""}`,
+          subject: values.category.trim(),
+          category: values.category.trim(),
+          solution: values.solution === "Other" ? values.otherSolution.trim() : values.solution.trim(),
+          phone: values.phone.trim(),
+          business_name: values.businessName.trim(),
+          preferred_contact_method: values.preferredContact,
+          project_budget: values.budget.trim(),
+          message: values.message.trim(),
         }),
       });
 
       // Step 4: Read API response
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       // Step 5: Handle API errors
       if (!response.ok || !result.success) {
@@ -835,13 +862,54 @@ function Contact() {
                 </div>
 
                   <div className="contact__field">
-                    <label htmlFor="contact-service" className="contact__label">Service Required <span aria-hidden="true">*</span></label>
-                    <select id="contact-service" name="service" className={`contact__control ${errors.service ? "contact__control--error" : ""}`} value={values.service} onChange={handleChange} required aria-invalid={errors.service ? "true" : "false"}>
-                      <option value="">Choose a service</option>
-                      <option>Website Development</option><option>Custom Software Development</option><option>Backend &amp; API Development</option><option>AI Solutions</option><option>Business Automation</option><option>Website &amp; Business Solutions</option>
+                    <label htmlFor="contact-category" className="contact__label">What would you like help with? <span aria-hidden="true">*</span></label>
+                    <select id="contact-category" name="category" className={`contact__control ${errors.category ? "contact__control--error" : ""}`} value={values.category} onChange={(event) => { handleChange(event); setValues((current) => ({ ...current, category: event.target.value, solution: "", otherSolution: "" })); }} required aria-invalid={errors.category ? "true" : "false"} aria-describedby={errors.category ? "contact-category-error" : undefined}>
+                      <option value="">Choose a problem category</option>
+                      {Object.keys(CATEGORY_SOLUTIONS).map((category) => <option key={category}>{category}</option>)}
                     </select>
-                    {errors.service && <p className="contact__error">{errors.service}</p>}
+                    {errors.category && <p id="contact-category-error" className="contact__error">{errors.category}</p>}
                   </div>
+
+                  <div className="contact__field">
+                    <label htmlFor="contact-solution" className="contact__label">Solution <span aria-hidden="true">*</span></label>
+                    <select id="contact-solution" name="solution" className={`contact__control ${errors.solution ? "contact__control--error" : ""}`} value={values.solution} onChange={handleChange} required disabled={!values.category} aria-invalid={errors.solution ? "true" : "false"} aria-describedby={errors.solution ? "contact-solution-error" : undefined}>
+                      <option value="">{values.category ? "Choose a solution" : "Choose a category first"}</option>
+                      {(CATEGORY_SOLUTIONS[values.category] || []).map((solution) => <option key={solution}>{solution}</option>)}
+                      {values.category && <option>Other</option>}
+                    </select>
+                    {errors.solution && <p id="contact-solution-error" className="contact__error">{errors.solution}</p>}
+                  </div>
+
+                  {values.solution === "Other" && <Field id="contact-otherSolution" label="Your solution idea" value={values.otherSolution} error={errors.otherSolution} onChange={handleChange} placeholder="What kind of solution do you have in mind?" />}
+
+                <Field
+                  id="contact-phone"
+                  label="Phone Number (Optional)"
+                  type="tel"
+                  value={values.phone}
+                  error={errors.phone}
+                  onChange={handleChange}
+                  required={false}
+                  autoComplete="tel"
+                  placeholder="+91 00000 00000"
+                />
+
+                <Field
+                  id="contact-businessName"
+                  label="Business Name (Optional)"
+                  value={values.businessName}
+                  onChange={handleChange}
+                  required={false}
+                  autoComplete="organization"
+                  placeholder="Your business or organization"
+                />
+
+                <div className="contact__field">
+                  <label htmlFor="contact-preferredContact" className="contact__label">Preferred Contact Method <span aria-hidden="true">*</span></label>
+                  <select id="contact-preferredContact" name="preferredContact" className="contact__control" value={values.preferredContact} onChange={handleChange} required>
+                    <option>Email</option><option>Phone</option><option>WhatsApp</option>
+                  </select>
+                </div>
 
                 <Field
                   id="contact-budget"
@@ -861,6 +929,8 @@ function Contact() {
                   onChange={handleChange}
                   placeholder="Tell me about your goals, requirements, or business challenge..."
                 />
+
+                <p className="contact__privacy">I’ll use these details only to understand your inquiry and contact you about it. Please do not include passwords or sensitive personal information.</p>
 
                 {status && (
                   <p

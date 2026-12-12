@@ -15,8 +15,10 @@ const iconProps = {
 const SERVICES = [
   {
     title: "Website Development",
-    description: "Responsive websites designed around your business and audience.",
-    items: ["Business Websites", "Portfolio Websites", "Landing Pages", "E-commerce Websites"],
+    problem: "Customers need a clear way to find your business and understand what you offer.",
+    description: "Responsive business websites, landing pages, portfolios and online stores shaped around your goals.",
+    items: ["Responsive layouts", "Clear service and contact paths", "Business, portfolio and e-commerce sites"],
+    technologies: "HTML, CSS, JavaScript, React.js",
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="4" width="18" height="6" rx="1.5" />
@@ -28,8 +30,10 @@ const SERVICES = [
   },
   {
     title: "Custom Software Development",
-    description: "Purpose-built tools to support your everyday business operations.",
-    items: ["CRM Systems", "Billing Software", "Inventory Management", "Business Management Systems"],
+    problem: "Spreadsheets and disconnected tools can make everyday operations difficult to manage.",
+    description: "Custom applications for customer records, billing, inventory and business management.",
+    items: ["Workflows tailored to your process", "Structured data management", "Role-focused screens"],
+    technologies: "Python, Flask, PostgreSQL, MySQL",
     icon: (
       <svg {...iconProps}>
         <ellipse cx="12" cy="5" rx="8" ry="3" />
@@ -40,8 +44,10 @@ const SERVICES = [
   },
   {
     title: "Backend & API Development",
-    description: "Dependable backend services and integrations for your applications.",
-    items: ["Python Flask Development", "REST API Development", "Database Design", "API Integration"],
+    problem: "Applications need a dependable way to store information and connect services.",
+    description: "Backend development, database-backed services and APIs for web applications.",
+    items: ["REST API development", "Database design", "Third-party API integration"],
+    technologies: "Python, Flask, REST APIs, SQL",
     icon: (
       <svg {...iconProps}>
         <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" />
@@ -51,8 +57,10 @@ const SERVICES = [
   },
   {
     title: "AI Solutions",
-    description: "Practical AI features that make digital experiences more helpful.",
-    items: ["Website Chatbots", "WhatsApp Chatbots", "AI Agent Development", "AI Integration"],
+    problem: "Customers may need answers when your team is unavailable, and information can be hard to find.",
+    description: "AI chatbot and integration projects scoped to useful customer or operations workflows.",
+    items: ["Website chatbot concepts", "AI API integration", "Custom assistant workflows"],
+    technologies: "AI APIs, Python, Flask, JavaScript",
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="4" width="18" height="14" rx="2" />
@@ -63,17 +71,28 @@ const SERVICES = [
     ),
   },
   {
-    title: "Business Automation",
-    description: "Automate routine communication and workflows for your business.",
-    items: ["WhatsApp Reminders", "Appointment Automation", "Email Automation", "Customer Follow-ups"],
+    title: "Business Workflow Automation",
+    problem: "Repeated reminders and handoffs take time and are easy to miss.",
+    description: "Plan communication and task automation for recurring business workflows.",
+    items: ["WhatsApp and email reminders", "Appointment notifications", "Customer follow-up workflows"],
+    technologies: "Python, APIs, workflow integrations",
     icon: (
       <svg {...iconProps}><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M5 3 3 5m16-2 2 2"/></svg>
     ),
   },
   {
-    title: "Website & Business Solutions",
-    description: "Keep your website fast, up to date and ready to support your goals.",
-    items: ["Website Maintenance", "Website SEO Improvement", "Website Performance Optimization", "Digital Presence Analysis"],
+    title: "Website Maintenance & SEO",
+    problem: "A slow site or unclear search visibility can make it harder for customers to reach you.",
+    description: "Website maintenance and review of performance, SEO basics and digital presence.",
+    items: ["Website updates and maintenance", "SEO and performance review", "Digital presence recommendations"],
+    technologies: "Web performance tools, HTML, CSS, JavaScript",
+  },
+  {
+    title: "WhatsApp Automation",
+    problem: "Manual customer reminders and notifications can become repetitive as inquiries grow.",
+    description: "Plan WhatsApp messaging workflows around supported business communication needs.",
+    items: ["Appointment reminders", "Payment notifications", "Customer follow-up flows"],
+    technologies: "WhatsApp APIs, Python, Flask",
     icon: (
       <svg {...iconProps}><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></svg>
     ),
@@ -194,7 +213,7 @@ function Services() {
         /* ---------- Cards grid ---------- */
         .services__grid {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 24px;
           margin: 0;
           padding: 0;
@@ -301,6 +320,9 @@ function Services() {
           line-height: 1.7;
           color: var(--services-muted);
         }
+
+        .services__problem, .services__technology { margin: 0 0 12px; font-size: .9rem; line-height: 1.6; color: var(--services-muted); }
+        .services__technology { margin-top: 14px; }
 
         .services__offerings { display: grid; gap: 8px; margin: 18px 0 22px; padding: 0; list-style: none; color: var(--services-muted); font-size: .9rem; }
         .services__offerings li::before { content: "✓"; margin-right: 9px; color: var(--services-accent-dark); font-weight: 800; }
@@ -446,11 +468,13 @@ function Services() {
                 </div>
 
                 <h3 className="services__card-title">{service.title}</h3>
+                <p className="services__problem"><strong>Customer problem:</strong> {service.problem}</p>
                 <p className="services__card-text">{service.description}</p>
                 <ul className="services__offerings">
                   {service.items.map((item) => <li key={item}>{item}</li>)}
                 </ul>
-                <a className="services__link" href="#contact">Discuss Project <span aria-hidden="true">↗</span></a>
+                <p className="services__technology"><strong>Relevant technologies:</strong> {service.technologies}</p>
+                <a className="services__link" href="#contact">Discuss Project <span aria-hidden="true">&rarr;</span></a>
               </li>
             ))}
           </ul>

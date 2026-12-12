@@ -2,15 +2,14 @@ import { useState, useEffect } from "react";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
+  { label: "Find Solutions", href: "#find-solutions" },
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "How I Work", href: "#how-i-work" },
+  { label: "Our Projects", href: "#projects" },
+  { label: "About Me", href: "#about-me" },
   { label: "Contact", href: "#contact" },
 ];
 
-const MOBILE_BREAKPOINT = 768;
+const MOBILE_BREAKPOINT = 1024;
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -96,6 +95,10 @@ function Navbar() {
           margin: 0;
           padding: 0;
         }
+
+        .navbar__actions { display: flex; align-items: center; gap: 14px; }
+        .navbar__hire { color: var(--nav-text); font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .navbar__hire:hover, .navbar__hire:focus-visible { color: var(--nav-accent-dark); }
 
         .navbar__link {
           position: relative;
@@ -202,7 +205,7 @@ function Navbar() {
         }
 
         /* Tablet and mobile */
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) {
           .navbar__toggle {
             display: flex;
           }
@@ -210,6 +213,8 @@ function Navbar() {
           .navbar__cta--desktop {
             display: none;
           }
+
+          .navbar__actions { gap: 12px; }
 
           .navbar__menu {
             position: absolute;
@@ -257,6 +262,8 @@ function Navbar() {
             margin-top: 16px;
             text-align: center;
           }
+
+          .navbar__hire { display: none; }
         }
 
         /* Small phones */
@@ -313,19 +320,27 @@ function Navbar() {
             ))}
             <li>
               <a
-                href="#contact"
+                href="#hire-me"
+                className="navbar__link"
+                onClick={closeMenu}
+              >Hire Me</a>
+            </li>
+            <li>
+              <a
+                href="#find-solutions"
                 className="navbar__cta navbar__cta--mobile"
                 onClick={closeMenu}
               >
-                Start a Project
+                Get a Solution
               </a>
             </li>
           </ul>
 
           {/* Desktop CTA */}
-          <a href="#contact" className="navbar__cta navbar__cta--desktop">
-            Start a Project
-          </a>
+          <div className="navbar__actions">
+            <a href="#hire-me" className="navbar__hire">Hire Me</a>
+            <a href="#find-solutions" className="navbar__cta navbar__cta--desktop">Get a Solution</a>
+          </div>
 
           {/* Hamburger button */}
           <button

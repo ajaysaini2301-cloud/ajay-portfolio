@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 
 
 const PARAGRAPHS = [
-  "I'm Ajay Saini, a Developer passionate about building practical digital solutions that solve real-world problems.",
-  "I specialize in Python, Flask, PostgreSQL, MySQL, React.js and JavaScript. I work on building websites, web applications, backend systems, APIs and database-driven solutions.",
-  "Beyond development, I am interested in AI-powered solutions, chatbots and business automation that help businesses save time, improve customer experiences and simplify daily operations."
+  "I’m Ajay Kumar Saini, a Digital Solutions Developer passionate about solving real-world business problems through technology.",
+  "I work on websites, backend systems, custom applications, APIs and database-driven solutions.",
+  "I’m also interested in AI-powered solutions, chatbots and business automation that can simplify daily operations."
 ];
 
 const HIGHLIGHTS = [
@@ -451,7 +451,7 @@ function About() {
       `}</style>
 
             <section
-                id="about"
+                id="about-me"
                 ref={sectionRef}
                 className={`about ${isVisible ? "about--visible" : ""}`}
                 aria-labelledby="about-heading"
@@ -462,7 +462,7 @@ function About() {
                         <p className="about__eyebrow">About Me</p>
 
                         <h2 id="about-heading" className="about__title">
-                            Helping Businesses <span>Grow With Technology</span>
+                            Ajay Kumar Saini – <span>Digital Solutions Developer</span>
                         </h2>
 
                         {PARAGRAPHS.map((text) => (

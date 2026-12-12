@@ -8,11 +8,11 @@ const FOOTER_CONTACT = {
 
 const QUICK_LINKS = [
   { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Expertise", href: "#expertise" },
+  { label: "Find Solutions", href: "#find-solutions" },
   { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "How I Work", href: "#how-i-work" },
+  { label: "Our Projects", href: "#projects" },
+  { label: "About Me", href: "#about-me" },
+  { label: "Hire Me", href: "#hire-me" },
   { label: "Contact", href: "#contact" },
 ];
 
