@@ -5,18 +5,18 @@ import { useEffect, useRef, useState } from "react";
 const CONTACT = {
   email: "ajaysaini2301@gmail.com",
   whatsapp: "+91 7014015155",
-  github: "	https://github.com/ajaysaini2301-cloud",
+  github: "https://github.com/ajaysaini201-cloud",
   linkedin: "https://www.linkedin.com/in/ajay-kumar-saini-a85728300/"
 };
 
 // ---- FORM BACKEND --------------------------------------------------------
 // Leave empty until you have a backend. Then paste its URL here; the form will
 // POST { name, email, subject, message } as JSON to it.
-const FORM_ENDPOINT = "http://127.0.0.1:5000/api/contact";
+const FORM_ENDPOINT = import.meta.env.VITE_CONTACT_API_URL || "http://127.0.0.1:5000/api/contact";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const INITIAL_VALUES = { name: "", email: "", subject: "", message: "" };
+const INITIAL_VALUES = { name: "", email: "", service: "", budget: "", message: "" };
 
 const stripProtocol = (url) => url.replace(/^https?:\/\/(www\.)?/, "");
 
@@ -95,7 +95,7 @@ function validate(values) {
   const errors = {};
   const name = values.name.trim();
   const email = values.email.trim();
-  const subject = values.subject.trim();
+  const subject = values.service.trim();
   const message = values.message.trim();
 
   if (!name) errors.name = "Please enter your full name.";
@@ -105,9 +105,7 @@ function validate(values) {
   else if (!EMAIL_PATTERN.test(email))
     errors.email = "Please enter a valid email address.";
 
-  if (!subject) errors.subject = "Please enter a subject.";
-  else if (subject.length < 3)
-    errors.subject = "Subject must be at least 3 characters.";
+  if (!subject) errors.service = "Please select a service.";
 
   if (!message) errors.message = "Please write a message.";
   else if (message.length < 10)
@@ -117,14 +115,14 @@ function validate(values) {
 }
 
 // One labelled input or textarea with its error message
-function Field({ id, label, type = "text", value, error, onChange, ...rest }) {
+function Field({ id, label, type = "text", value, error, onChange, required = true, ...rest }) {
   const Control = type === "textarea" ? "textarea" : "input";
   const errorId = `${id}-error`;
 
   return (
     <div className="contact__field">
       <label htmlFor={id} className="contact__label">
-        {label} <span aria-hidden="true">*</span>
+        {label} {required && <span aria-hidden="true">*</span>}
       </label>
       <Control
         id={id}
@@ -134,7 +132,7 @@ function Field({ id, label, type = "text", value, error, onChange, ...rest }) {
         className={`contact__control ${error ? "contact__control--error" : ""}`}
         value={value}
         onChange={onChange}
-        aria-required="true"
+        aria-required={required}
         aria-invalid={error ? "true" : "false"}
         aria-describedby={error ? errorId : undefined}
         {...rest}
@@ -231,8 +229,8 @@ function Contact() {
         body: JSON.stringify({
           full_name: values.name.trim(),
           email: values.email.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
+          subject: values.service.trim(),
+          message: `${values.message.trim()}${values.budget ? `\n\nProject budget: ${values.budget}` : ""}`,
         }),
       });
 
@@ -751,12 +749,11 @@ function Contact() {
             <p className="contact__eyebrow">Contact</p>
 
             <h2 id="contact-heading" className="contact__title">
-              Let’s <span>Work</span> Together
+              Let&apos;s <span>Build</span> Something Together.
             </h2>
 
             <p className="contact__subtitle">
-              Have a project in mind or want to discuss an opportunity? Send me
-              a message and let’s talk about how I can help.
+              Have a project idea or business challenge? Let&apos;s discuss how technology can help you solve it.
             </p>
           </div>
 
@@ -837,23 +834,32 @@ function Contact() {
                   />
                 </div>
 
+                  <div className="contact__field">
+                    <label htmlFor="contact-service" className="contact__label">Service Required <span aria-hidden="true">*</span></label>
+                    <select id="contact-service" name="service" className={`contact__control ${errors.service ? "contact__control--error" : ""}`} value={values.service} onChange={handleChange} required aria-invalid={errors.service ? "true" : "false"}>
+                      <option value="">Choose a service</option>
+                      <option>Website Development</option><option>Custom Software Development</option><option>Backend &amp; API Development</option><option>AI Solutions</option><option>Business Automation</option><option>Website &amp; Business Solutions</option>
+                    </select>
+                    {errors.service && <p className="contact__error">{errors.service}</p>}
+                  </div>
+
                 <Field
-                  id="contact-subject"
-                  label="Subject"
-                  value={values.subject}
-                  error={errors.subject}
+                  id="contact-budget"
+                  label="Project Budget (Optional)"
+                  value={values.budget}
                   onChange={handleChange}
-                  placeholder="What is this about?"
+                  required={false}
+                  placeholder="Select a range or enter an estimate"
                 />
 
                 <Field
                   id="contact-message"
-                  label="Message"
+                  label="Project Description"
                   type="textarea"
                   value={values.message}
                   error={errors.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about your goals, requirements, or business challenge..."
                 />
 
                 {status && (

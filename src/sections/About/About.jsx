@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 
+
 const PARAGRAPHS = [
-    "I'm Ajay Saini, a Backend Developer who enjoys turning complex requirements into reliable, well-structured systems. I work mainly with Python and Flask, backed by PostgreSQL and MySQL, and I use React.js and JavaScript when a project needs a solid frontend connection.",
-    "My day-to-day work covers designing RESTful APIs, modeling relational databases, writing server-side business logic, and connecting everything to the interface users see. I focus on code that is easy to read, easy to test and easy to extend.",
-    "When I build an API, I start with the data: a clear schema, sensible relationships and efficient queries. From there I define predictable endpoints, validate every input, handle errors gracefully and keep security in mind from the first line, so the system stays fast and dependable as it grows.",
+  "I'm Ajay Saini, a Developer passionate about building practical digital solutions that solve real-world problems.",
+  "I specialize in Python, Flask, PostgreSQL, MySQL, React.js and JavaScript. I work on building websites, web applications, backend systems, APIs and database-driven solutions.",
+  "Beyond development, I am interested in AI-powered solutions, chatbots and business automation that help businesses save time, improve customer experiences and simplify daily operations."
 ];
 
-const HIGHLIGHTS = ["Clean APIs", "Solid data models", "Maintainable code"];
+const HIGHLIGHTS = [
+  "Understand the Problem",
+  "Plan the Solution",
+  "Develop the System",
+  "Test and Improve",
+  "Deliver and Support"
+];
+
 
 const iconProps = {
     width: 24,
@@ -23,7 +31,7 @@ const iconProps = {
 const INFO_CARDS = [
     {
         label: "Role",
-        value: "Backend Developer",
+        value: "Digital Solutions Developer",
         icon: (
             <svg {...iconProps}>
                 <polyline points="16 18 22 12 16 6" />
@@ -454,7 +462,7 @@ function About() {
                         <p className="about__eyebrow">About Me</p>
 
                         <h2 id="about-heading" className="about__title">
-                            Building <span>reliable backends</span> that power great products
+                            Helping Businesses <span>Grow With Technology</span>
                         </h2>
 
                         {PARAGRAPHS.map((text) => (

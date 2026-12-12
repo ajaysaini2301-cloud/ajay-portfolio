@@ -3,9 +3,10 @@ import { useState, useEffect } from "react";
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Expertise", href: "#expertise" },
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
+  { label: "How I Work", href: "#how-i-work" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -41,7 +42,7 @@ function Navbar() {
           --nav-bg: #FFFFFF;
           --nav-text: #171717;
           --nav-accent: #84CC16;
-          --nav-accent-dark: #65A30D;
+          --nav-accent-dark: #4D7C0F;
           --nav-height: 72px;
         }
 
@@ -316,14 +317,14 @@ function Navbar() {
                 className="navbar__cta navbar__cta--mobile"
                 onClick={closeMenu}
               >
-                Hire Me
+                Start a Project
               </a>
             </li>
           </ul>
 
           {/* Desktop CTA */}
           <a href="#contact" className="navbar__cta navbar__cta--desktop">
-            Hire Me
+            Start a Project
           </a>
 
           {/* Hamburger button */}

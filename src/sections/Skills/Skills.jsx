@@ -62,7 +62,7 @@ const SKILL_CATEGORIES = [
         ],
     },
     {
-        title: "Tools",
+        title: "Development Tools",
         icon: (
             <svg {...iconProps}>
                 <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z" />
@@ -73,6 +73,25 @@ const SKILL_CATEGORIES = [
             { name: "GitHub", mark: "GH" },
             { name: "VS Code", mark: "VS" },
             { name: "Postman", mark: "Pm" },
+        ],
+    },
+    {
+        title: "AI & Automation",
+        note: "Areas of interest and ongoing learning",
+        icon: (
+            <svg {...iconProps}>
+                <rect x="4" y="7" width="16" height="13" rx="3" />
+                <path d="M9 7V4m6 3V4M8 12h.01M16 12h.01M9 16h6M2 12h2m16 0h2" />
+            </svg>
+        ),
+        items: [
+            { name: "AI Chatbots", mark: "AI" },
+            { name: "AI Agent Development", mark: "Ag" },
+            { name: "AI API Integration", mark: "API" },
+            { name: "WhatsApp API Integration", mark: "WA" },
+            { name: "AI Integration", mark: "API" },
+            { name: "Business Automation", mark: "Auto" },
+            { name: "Workflow Automation", mark: "Flow" },
         ],
     },
 ];
@@ -192,7 +211,7 @@ function Skills() {
         /* ---------- Cards grid ---------- */
         .skills__grid {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 24px;
           margin: 0;
           padding: 0;
@@ -261,6 +280,13 @@ function Skills() {
           font-weight: 700;
           line-height: 1.3;
           color: var(--skills-text);
+        }
+
+        .skills__card-note {
+          margin: -8px 0 16px;
+          color: var(--skills-muted);
+          font-size: 0.78rem;
+          line-height: 1.45;
         }
 
         .skills__card-title::after {
@@ -446,17 +472,17 @@ function Skills() {
       `}</style>
 
             <section
-                id="skills"
+                id="expertise"
                 ref={sectionRef}
                 className={`skills ${isVisible ? "skills--visible" : ""}`}
-                aria-labelledby="skills-heading"
+                aria-labelledby="expertise-heading"
             >
                 <div className="skills__container">
                     <div className="skills__header">
-                        <p className="skills__eyebrow">Skills</p>
+                        <p className="skills__eyebrow">Expertise</p>
 
-                        <h2 id="skills-heading" className="skills__title">
-                            My <span>Technical</span> Skills
+                        <h2 id="expertise-heading" className="skills__title">
+                            My <span>Technical</span> Expertise
                         </h2>
 
                         <p className="skills__subtitle">
@@ -471,6 +497,7 @@ function Skills() {
                                 <div className="skills__card-icon">{category.icon}</div>
 
                                 <h3 className="skills__card-title">{category.title}</h3>
+                                {category.note && <p className="skills__card-note">{category.note}</p>}
 
                                 <ul
                                     className="skills__list"
