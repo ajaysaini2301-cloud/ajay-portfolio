@@ -1,0 +1,12 @@
+export const SERVICES = [
+  { name: "Website Development", icon: "website", description: "Business, personal and industry websites, landing pages and redesigns.", items: ["Business Website", "Industry-specific Website", "Personal Website", "Doctor Profile Website", "Landing Page", "Portfolio Website", "WordPress Website", "Custom Coded Website", "Website Redesign"] },
+  { name: "Web Application & SaaS Development", icon: "webapp", description: "Custom web apps, admin panels, customer portals and SaaS products.", items: ["Custom Web Application", "SaaS Product Development", "Business Web Application", "Admin Panel", "Customer Portal", "Custom Software Development"] },
+  { name: "Backend & API Solutions", icon: "api", description: "REST APIs, third-party integrations and backend improvements.", items: ["REST API Development", "API Integration", "Third-party API Integration", "Backend Development", "API Bug Fixing", "Existing API Improvement"] },
+  { name: "Business Software & Data Management", icon: "data", description: "Billing, inventory and customer management tailored to your process.", items: ["Customer Management Software", "Billing Software", "Inventory Management Software", "Data Management Software", "Custom Business Management Software", "Database-related Solutions"] },
+  { name: "Automation Solutions", icon: "automation", description: "Reminders, follow-ups and workflows that reduce repetitive work.", items: ["Business Workflow Automation", "WhatsApp Automation", "Email Automation", "Appointment Reminders", "Payment Reminders", "Data Automation", "Customer Follow-up Automation"] },
+  { name: "Chatbot Development", icon: "chatbot", description: "Website and WhatsApp chatbots for support and common questions.", items: ["WhatsApp Chatbot", "Website Chatbot", "AI Chatbot", "Customer Support Chatbot", "Business Chatbot"] },
+  { name: "AI Agent Development", icon: "agent", description: "AI agents and workflow integrations built around your use case.", items: ["Custom AI Agent", "Business AI Agent", "Customer Support Agent", "AI Workflow Integration", "Existing AI Agent Improvement"] },
+  { name: "Website & Software Maintenance", icon: "maintenance", description: "Bug fixing, responsive fixes and speed improvements.", items: ["Website Bug Fixing", "Web Application Bug Fixing", "WordPress Error Fixing", "Responsive Design Fixing", "Website Speed Improvement", "Existing Software Improvement"] },
+];
+
+export const SERVICE_NAMES = SERVICES.map(({ name }) => name);
