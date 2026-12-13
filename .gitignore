@@ -32,3 +32,4 @@ dist-ssr
 # Build and cache files
 coverage
 .cache
+.pytest_cache/
